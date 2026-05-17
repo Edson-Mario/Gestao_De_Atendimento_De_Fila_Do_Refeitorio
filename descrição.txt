@@ -1,0 +1,36 @@
+Criar um Mini Commercio para um loja de fastfood, onde são fendidos produtos como hamburgueres, carros quentes, refrigerantes;
+
+A aplicação tem dois tipos de usuário que são cliente/user e admin
+
+Funcionalidade do cliente:
+
+- permitir visualizar produtos;
+- filtrar ou pesquisar produtos pelo nome ou categoria;
+- adicionar produtos ao carrinho (o carrinho deve ser armazena na local store do navegador);
+- finalizar pedido(realizar o pagamento)
+- catalogo do produto(Nome, Preço, Imagem, Descrição, Estoque);
+
+
+Pagas do cliente:
+	- Home: 
+		exposição dos produtos(card para cada produto de cor branco, botão de adionar ao carrinho com cor azul claro(cada click no botão adicone quantidade do produto ao carrinho), com border-radious normal para este tipo de card, com sombra leve adequado para uma card de produto), Menu principal com as categorias dos produtos facilitando a navegação do usuários. No canto superior da pagina vai o botão de login ou registrar-se.
+	
+
+	- Carrinho de compra:
+		permite a visualização dos produtos adicionados, remover produto, botão de adicionar ou reduzir a quantidade, preco de cada produto, preco total e botão de checkout(que leva para pagina de checkout)
+	
+	- Checkout: Permite finalizar a compra, quando isso ocorre envie consuma a api do backend(adicione a tabela de pedido);
+	- 
+		
+
+
+
+ permite que o cliente visualize os produtos, adicione no carrinho, faça os checkout(realizar a compra).
+
+
+
+
+requisitos não funcionais:
+	pagina responsiva;
+	modo escuro e claro;
+	o carrinho deve ser armazena na local store do navegador

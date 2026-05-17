@@ -1,0 +1,213 @@
+Sistema de Atendimento de Fila do Refeitório
+
+Objetivo Geral
+
+Desenvolver um sistema informatizado para gerenciamento de filas em refeitórios, proporcionando organização, rapidez e eficiência no atendimento aos usuários.
+
+Objetivos Específicos
+Automatizar o processo de distribuição de senhas;
+Reduzir o tempo de espera nas filas;
+Melhorar a organização do atendimento;
+Permitir acompanhamento em tempo real da fila;
+Gerar relatórios de atendimento;
+Oferecer atendimento prioritário quando necessário.
+
+publico alvo: Universidades
+
+Benefícios do Sistema
+Maior organização no atendimento;
+Redução de aglomerações;
+Melhor experiência para os usuários;
+Controle eficiente do fluxo de pessoas;
+Facilidade na gestão do refeitório;
+Maior produtividade dos atendentes.
+
+
+Funcionalidades Principais
+Emissão de senhas;
+Chamada de senhas;
+Painel de exibição;
+Cadastro de usuários;
+Atendimento prioritário;
+Relatórios de atendimento;
+Controle de tempo de espera;
+Histórico de atendimentos;
+Gerenciamento de atendentes;
+Monitoramento da fila em tempo real.
+
+
+
+1 - Diagrama de Uso:
+
+                    +-------------------+
+                    |      Usuário      |
+                    +-------------------+
+                             |
+         ---------------------------------------------
+         |                    |                     |
+         v                    v                     v
++----------------+   +----------------+   +-------------------+
+| Retirar Senha  |   | Consultar Fila |   | Visualizar Painel |
++----------------+   +----------------+   +-------------------+
+
+                    +-------------------+
+                    |     Atendente     |
+                    +-------------------+
+                             |
+      ------------------------------------------------
+      |                     |                        |
+      v                     v                        v
++----------------+   +----------------+   +------------------+
+| Chamar Senha   |   | RechamarSenha  |   | Cancelar Senha   |
++----------------+   +----------------+   +------------------+
+
+                    +-------------------+
+                    |   Administrador   |
+                    +-------------------+
+                             |
+   ----------------------------------------------------------------
+   |                    |                    |                    |
+   v                    v                    v                    v
++----------------+ +----------------+ +----------------+ +----------------+
+| GerarRelatório | | GerenciarUsers | | MonitorarFila  | | Fazer Backup  |
++----------------+ +----------------+ +----------------+ +----------------+
+
+
+2 - Digrama de classes:
+
+
++--------------------------------------------------+
+|                    Usuário                       |
++--------------------------------------------------+
+| - idUsuario                                      |
+| - nome                                           |
+| - tipoUsuario                                    |
+| - senhaLogin                                     |
++--------------------------------------------------+
+| + login()                                        |
+| + logout()                                       |
++--------------------------------------------------+
+
+                ▲
+                |
+        ----------------
+        |              |
+        |              |
++---------------+   +------------------+
+|  Atendente    |   |  Administrador   |
++---------------+   +------------------+
+| - guiche      |   | - nivelAcesso    |
++---------------+   +------------------+
+| + chamarSenha()|  | + gerarRelatorio()|
+| + cancelar()  |   | + cadastrarUser() |
++---------------+   +------------------+
+
++--------------------------------------------------+
+|                     Senha                        |
++--------------------------------------------------+
+| - numeroSenha                                    |
+| - tipo                                            |
+| - horarioEmissao                                  |
+| - status                                           |
++--------------------------------------------------+
+| + gerarSenha()                                    |
+| + atualizarStatus()                               |
++--------------------------------------------------+
+
++--------------------------------------------------+
+|                     Fila                          |
++--------------------------------------------------+
+| - listaSenhas                                     |
++--------------------------------------------------+
+| + adicionarSenha()                                |
+| + removerSenha()                                  |
+| + chamarProxima()                                 |
++--------------------------------------------------+
+
++--------------------------------------------------+
+|                  Relatorio                       |
++--------------------------------------------------+
+| - data                                            |
+| - totalAtendimentos                               |
+| - tempoMedio                                      |
++--------------------------------------------------+
+| + gerarPDF()                                      |
+| + exportar()                                      |
++--------------------------------------------------+
+
+
+
+
+
+3 -  Diagrama de Sequência — Chamada de Senha:
+
+
+
+Usuário        Sistema         Fila         Atendente        Painel
+   |               |              |               |              |
+   | RetiraSenha() |              |               |              |
+   |-------------->|              |               |              |
+   |               | adicionar()  |               |              |
+   |               |------------->|               |              |
+   |               |              |               |              |
+   |               |              | chamarProx()  |              |
+   |               |<-----------------------------|              |
+   |               | obterSenha() |               |              |
+   |               |------------->|               |              |
+   |               | atualizar()  |               |------------->|
+   |               |-------------------------------------------->|
+   |               |              |               |              |
+
+
+
+3 - Diagrama de atividades:
+
++------------------+
+| Início           |
++------------------+
+          |
+          v
++------------------+
+| Emitir Senha     |
++------------------+
+          |
+          v
++------------------+
+| Aguardar Chamada |
++------------------+
+          |
+          v
++------------------+
+| Chamar Senha     |
++------------------+
+          |
+          v
++------------------+
+| Usuário Atendido |
++------------------+
+          |
+          v
++------------------+
+| Finalizar        |
++------------------+
+
+
+
+4 - Diagrama de Implementação:
+
+
++---------------------+
+| Cliente (Navegador) |
++---------------------+
+           |
+           v
++---------------------+
+| Servidor Web        |
+| Sistema Refeitório  |
++---------------------+
+           |
+           v
++---------------------+
+| Banco de Dados      |
+| SqlServer           |
++---------------------+
